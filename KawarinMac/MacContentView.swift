@@ -6,6 +6,16 @@ struct MacContentView: View {
     let cameraExtension: CameraExtensionActivator
 
     var body: some View {
+        // 設定やアプリ情報の画面ができるまでは、著作権表示を内容の下に小さく出す。
+        // 内容と同じ左寄せの VStack に入れると、説明の 1 行の長さでまとまりの幅が変わるため、外側の VStack で中央にそろえる
+        VStack(spacing: 24) {
+            mainContent
+            copyrightFooter
+        }
+        .padding(.bottom, 12)
+    }
+
+    private var mainContent: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Kawarin Camera")
                 .font(.title2.bold())
@@ -25,12 +35,6 @@ struct MacContentView: View {
         }
         .padding(24)
         .frame(minWidth: 420, alignment: .leading)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .safeAreaInset(edge: .bottom) {
-            // 設定やアプリ情報の画面ができるまでは、ウインドウのいちばん下に小さく出す。
-            // 上の VStack に入れると幅が広がり、今の中央寄せのレイアウトが崩れるため、外に置く
-            copyrightFooter
-        }
     }
 
     /// このアプリの著作権表示と、無断で複製・改変・再配布できないことの説明
@@ -46,9 +50,7 @@ struct MacContentView: View {
         .font(.footnote)
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
         .padding(.horizontal, 24)
-        .padding(.bottom, 12)
     }
 
     private var statusMessage: LocalizedStringKey {
