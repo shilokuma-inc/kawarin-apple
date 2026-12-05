@@ -22,17 +22,20 @@ struct MacContentView: View {
             .disabled(cameraExtension.isBusy)
             Text(statusMessage)
                 .font(.callout)
-            Divider()
-            // 設定やアプリ情報の画面ができるまでは、最初の画面のいちばん下に小さく出す
-            copyrightFooter
         }
         .padding(24)
         .frame(minWidth: 420, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom) {
+            // 設定やアプリ情報の画面ができるまでは、ウインドウのいちばん下に小さく出す。
+            // 上の VStack に入れると幅が広がり、今の中央寄せのレイアウトが崩れるため、外に置く
+            copyrightFooter
+        }
     }
 
     /// このアプリの著作権表示と、無断で複製・改変・再配布できないことの説明
     private var copyrightFooter: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(spacing: 2) {
             Text(verbatim: AppCopyright.notice)
                 .accessibilityIdentifier("app_copyright")
             // swiftlint:disable:next line_length
@@ -42,6 +45,10 @@ struct MacContentView: View {
         }
         .font(.footnote)
         .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 24)
+        .padding(.bottom, 12)
     }
 
     private var statusMessage: LocalizedStringKey {
