@@ -1,3 +1,4 @@
+import AppInfo
 import SwiftUI
 
 /// Mac 版の最初の画面。今はカメラ拡張の有効化だけを置く（アバターのプレビューは Phase 1 で足す）
@@ -21,9 +22,26 @@ struct MacContentView: View {
             .disabled(cameraExtension.isBusy)
             Text(statusMessage)
                 .font(.callout)
+            Divider()
+            // 設定やアプリ情報の画面ができるまでは、最初の画面のいちばん下に小さく出す
+            copyrightFooter
         }
         .padding(24)
         .frame(minWidth: 420, alignment: .leading)
+    }
+
+    /// このアプリの著作権表示と、無断で複製・改変・再配布できないことの説明
+    private var copyrightFooter: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: AppCopyright.notice)
+                .accessibilityIdentifier("app_copyright")
+            // swiftlint:disable:next line_length
+            Text("The programs, artwork, and text in this app are protected by copyright. They may not be copied, modified, or redistributed without permission.")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("app_copyright_description")
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
     }
 
     private var statusMessage: LocalizedStringKey {
