@@ -1,3 +1,4 @@
+import AppInfo
 import SwiftUI
 
 /// Mac 版の最初の画面。今はカメラ拡張の有効化だけを置く（アバターのプレビューは Phase 1 で足す）
@@ -5,6 +6,16 @@ struct MacContentView: View {
     let cameraExtension: CameraExtensionActivator
 
     var body: some View {
+        // 設定やアプリ情報の画面ができるまでは、著作権表示を内容の下に小さく出す。
+        // 内容と同じ左寄せの VStack に入れると、説明の 1 行の長さでまとまりの幅が変わるため、外側の VStack で中央にそろえる
+        VStack(spacing: 24) {
+            mainContent
+            copyrightFooter
+        }
+        .padding(.bottom, 12)
+    }
+
+    private var mainContent: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Kawarin Camera")
                 .font(.title2.bold())
@@ -24,6 +35,22 @@ struct MacContentView: View {
         }
         .padding(24)
         .frame(minWidth: 420, alignment: .leading)
+    }
+
+    /// このアプリの著作権表示と、無断で複製・改変・再配布できないことの説明
+    private var copyrightFooter: some View {
+        VStack(spacing: 2) {
+            Text(verbatim: AppCopyright.notice)
+                .accessibilityIdentifier("app_copyright")
+            // swiftlint:disable:next line_length
+            Text("The programs, artwork, and text in this app are protected by copyright. They may not be copied, modified, or redistributed without permission.")
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("app_copyright_description")
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 24)
     }
 
     private var statusMessage: LocalizedStringKey {

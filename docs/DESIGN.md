@@ -81,6 +81,7 @@ Mac の仮想カメラとして Zoom・Discord・ブラウザなどに出すア�
 | `TrackingProtocol` | 送受信の形式、発見・ペアリング・暗号化、VMC Protocol の受信 | ✓ | ✓ | ✓ |
 | `TrackingCaptureIOS` | ARKit と Vision による観測 | ✓ | | |
 | `VirtualCameraHost` | RealityRenderer → CVPixelBuffer → sink stream | | ✓ | |
+| `AppInfo` | アプリ自身の情報（著作権表示 `AppCopyright`） | ✓ | ✓ | ✓ |
 
 - `AvatarCore` / `AvatarFormats` / `AvatarMotion` / `AvatarPhysics` は Swift と `simd` だけで書く。UIKit・AppKit・ARKit・RealityKit を import しない。
   Mac の単体テストで検証でき、描画の方式を後から変えても影響を受けない

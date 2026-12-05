@@ -12,8 +12,8 @@ let package = Package(
         .visionOS(.v2),
     ],
     products: [
-        .library(name: "KawarinKitIOS", targets: ["AvatarCore", "TrackingProtocol", "SampleAvatars"]),
-        .library(name: "KawarinKitMac", targets: ["AvatarCore", "TrackingProtocol", "SampleAvatars"]),
+        .library(name: "KawarinKitIOS", targets: ["AvatarCore", "TrackingProtocol", "SampleAvatars", "AppInfo"]),
+        .library(name: "KawarinKitMac", targets: ["AvatarCore", "TrackingProtocol", "SampleAvatars", "AppInfo"]),
     ],
     targets: [
         // 共通モデルと姿勢計算。Swift と simd だけで書き、UIKit・AppKit・ARKit・RealityKit を import しない
@@ -22,8 +22,11 @@ let package = Package(
         .target(name: "TrackingProtocol"),
         // 同梱するサンプルアバター（VRoid の公式サンプル 7 体、約 137MB）。利用条件は docs/SAMPLE_AVATARS.md
         .target(name: "SampleAvatars", resources: [.copy("Avatars")]),
+        // アプリ自身の情報（著作権表示）。iOS と macOS のアプリで同じ値を使うためにここに置く
+        .target(name: "AppInfo"),
         .testTarget(name: "AvatarCoreTests", dependencies: ["AvatarCore"]),
         .testTarget(name: "TrackingProtocolTests", dependencies: ["TrackingProtocol"]),
         .testTarget(name: "SampleAvatarsTests", dependencies: ["SampleAvatars"]),
+        .testTarget(name: "AppInfoTests", dependencies: ["AppInfo"]),
     ]
 )
