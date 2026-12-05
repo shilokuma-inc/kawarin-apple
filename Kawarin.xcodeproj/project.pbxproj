@@ -747,6 +747,7 @@
 				INFOPLIST_FILE = KawarinMac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Kawarin;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Takumi Muraishi. All rights reserved.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -773,6 +774,7 @@
 				INFOPLIST_FILE = KawarinMac/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Kawarin;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Takumi Muraishi. All rights reserved.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
