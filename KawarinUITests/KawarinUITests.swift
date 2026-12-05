@@ -20,4 +20,16 @@ final class KawarinUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Hello, world!"].waitForExistence(timeout: 5))
     }
+
+    /// 最初の画面の下に、アプリの著作権表示と説明が出ること
+    @MainActor
+    func testLaunchShowsCopyright() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let notice = app.staticTexts["app_copyright"]
+        XCTAssertTrue(notice.waitForExistence(timeout: 5))
+        XCTAssertEqual(notice.label, "© 2026 Takumi Muraishi")
+        XCTAssertTrue(app.staticTexts["app_copyright_description"].exists)
+    }
 }
