@@ -27,5 +27,6 @@ let package = Package(
         .testTarget(name: "AvatarCoreTests", dependencies: ["AvatarCore"]),
         .testTarget(name: "TrackingProtocolTests", dependencies: ["TrackingProtocol"]),
         .testTarget(name: "SampleAvatarsTests", dependencies: ["SampleAvatars"]),
+        .testTarget(name: "AppInfoTests", dependencies: ["AppInfo"]),
     ]
 )
